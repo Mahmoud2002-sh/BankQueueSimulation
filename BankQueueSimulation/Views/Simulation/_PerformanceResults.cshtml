@@ -1,0 +1,99 @@
+﻿@model BankQueueSimulation.ViewModels.SimulationResultViewModel
+
+@{
+    var metrics = new (string Title, string Value)[]
+    {
+        ("Total Customers",
+            Model.Customers.Count.ToString()),
+
+        ("Total Run Time",
+            $"{Model.TotalRunTime} min"),
+
+        ("Total Waiting Time",
+            $"{Model.TotalWaitingTime} min"),
+
+        ("Total Service Time",
+            $"{Model.TotalServiceTime} min"),
+
+        ("Total Idle Time",
+            $"{Model.TotalIdleTime} min"),
+
+        ("Total Time in System",
+            $"{Model.TotalTimeInSystem} min"),
+
+        ("Customers Who Waited",
+            Model.CustomersWhoWaited.ToString()),
+
+        ("Average Waiting Time (Wq)",
+            $"{Model.AverageWaitingTime:F2} min"),
+
+        ("Average Service Time",
+            $"{Model.AverageServiceTime:F2} min"),
+
+        ("Average Interarrival Time",
+            $"{Model.AverageInterarrivalTime:F2} min"),
+
+        ("Average Time in System (Ws)",
+            $"{Model.AverageTimeInSystem:F2} min"),
+
+        ("Average Wait of Those Who Wait",
+            $"{Model.AverageWaitingTimeOfThoseWhoWait:F2} min"),
+
+        ("Probability of Waiting",
+            $"{Model.ProbabilityOfWaiting:P2}"),
+
+        ("Overall Utilization",
+            $"{Model.OverallUtilization:P2}"),
+
+        ("Idle Probability",
+            $"{Model.IdleProbability:P2}"),
+
+        ("Average Queue Length (Lq)",
+            $"{Model.AverageQueueLength:F2}"),
+
+        ("Average Customers in System (Ls)",
+            $"{Model.AverageCustomersInSystem:F2}"),
+
+        ("Total Cost",
+            $"{Model.TotalCost:F2} EGP/hour")
+    };
+}
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Performance Measures</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            @foreach (var metric in metrics)
+            {
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+
+                    <div class="card h-100 border-light bg-light">
+
+                        <div class="card-body">
+
+                            <small class="text-muted">
+                                @metric.Title
+                            </small>
+
+                            <h4 class="fw-bold mt-2 mb-0">
+                                @metric.Value
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,78 @@
+﻿@model BankQueueSimulation.ViewModels.SimulationResultViewModel
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Server Statistics</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            @foreach (var server in Model.Servers)
+            {
+                <div class="col-md-6 col-xl-4">
+
+                    <div class="card h-100">
+
+                        <div class="card-body">
+
+                            <h5>Server @server.Id</h5>
+
+                            <hr />
+
+                            <p>
+                                Customers Served:
+                                <strong>@server.CustomersServed</strong>
+                            </p>
+
+                            <p>
+                                Busy Time:
+                                <strong>@server.TotalBusyTime min</strong>
+                            </p>
+
+                            <p>
+                                Idle Time:
+                                <strong>@server.TotalIdleTime min</strong>
+                            </p>
+
+                            <div class="d-flex justify-content-between">
+
+                                <span>Utilization</span>
+
+                                <strong>
+                                    @server.Utilization.ToString("P2")
+                                </strong>
+
+                            </div>
+
+                            <div class="progress mt-2"
+                                 style="height: 20px;">
+
+                                <div class="progress-bar bg-success"
+                                     style="width: @(server.Utilization.ToString("P2", System.Globalization.CultureInfo.InvariantCulture).Replace(" ", ""))">
+
+                                    @server.Utilization.ToString("P2")
+
+                                </div>
+
+                            </div>
+
+                            <small class="text-muted">
+                                Idle:
+                                @server.IdleProbability.ToString("P2")
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

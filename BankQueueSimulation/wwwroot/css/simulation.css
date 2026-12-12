@@ -1,0 +1,168 @@
+﻿/* ========================================
+   Simulation Page
+   ======================================== */
+
+.simulation-page {
+    background-color: #f8fafc;
+}
+
+    .simulation-page .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .simulation-page .card-header {
+        font-weight: 600;
+        padding: 14px 20px;
+    }
+
+
+/* ========================================
+   Simulation Clock
+   ======================================== */
+
+.simulation-clock {
+    padding: 25px;
+}
+
+    .simulation-clock h1 {
+        font-size: 56px;
+        letter-spacing: 4px;
+        font-variant-numeric: tabular-nums;
+        margin: 10px 0;
+    }
+
+    .simulation-clock small {
+        letter-spacing: 2px;
+        color: #cbd5e1;
+    }
+
+    .simulation-clock .progress {
+        height: 20px;
+        background-color: #334155;
+    }
+
+
+/* ========================================
+   Customer Cards
+   ======================================== */
+
+.customer-list {
+    min-height: 100px;
+    max-height: 350px;
+    overflow-y: auto;
+    align-items: center;
+}
+
+.customer-card {
+    min-width: 100px;
+    max-width: 145px;
+}
+
+    .customer-card .card-body {
+        padding: 12px;
+    }
+
+.customer-icon {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.customer-card small {
+    font-size: 12px;
+}
+
+
+/* ========================================
+   Server Cards
+   ======================================== */
+
+.server-card {
+    min-height: 480px;
+}
+
+    .server-card .card-header {
+        font-size: 18px;
+    }
+
+    .server-card .card-body {
+        padding: 20px;
+    }
+
+.server-icon {
+    font-size: 48px;
+}
+
+.server-card .progress {
+    border-radius: 8px;
+}
+
+.server-card .progress-bar {
+    font-weight: bold;
+    transition: width 0.2s ease;
+}
+
+
+/* ========================================
+   Empty States
+   ======================================== */
+
+.empty-state {
+    color: #64748b;
+    padding: 25px;
+    text-align: center;
+    width: 100%;
+}
+
+
+/* ========================================
+   Simulation Controls
+   ======================================== */
+
+#nextMinute {
+    min-width: 180px;
+    font-weight: 600;
+}
+
+#previousMinute {
+    min-width: 180px;
+}
+
+#restartSimulation {
+    min-width: 120px;
+}
+
+
+/* ========================================
+   Events
+   ======================================== */
+
+#simulationEvents .alert {
+    border-radius: 8px;
+}
+
+
+/* ========================================
+   Mobile Responsive
+   ======================================== */
+
+@media (max-width: 576px) {
+
+    .simulation-clock h1 {
+        font-size: 40px;
+    }
+
+    .server-card {
+        min-height: 400px;
+    }
+
+    .customer-card {
+        min-width: 80px;
+    }
+
+    #nextMinute,
+    #previousMinute,
+    #restartSimulation {
+        width: 100%;
+    }
+}

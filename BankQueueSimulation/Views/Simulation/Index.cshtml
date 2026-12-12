@@ -1,0 +1,138 @@
+﻿@model BankQueueSimulation.ViewModels.SimulationPageViewModel
+
+@{
+    ViewData["Title"] = "Bank Queue Simulator";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Bank Queue Simulator</h1>
+
+        <p class="text-muted">
+            Multi-Server Queuing System Simulation
+        </p>
+    </div>
+
+    <form asp-controller="Simulation"
+          asp-action="Index"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger">
+        </div>
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Simulation Settings</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            Number of Customers
+                        </label>
+
+                        <input asp-for="Input.NumberOfCustomers"
+                               class="form-control" />
+
+                        <span asp-validation-for="Input.NumberOfCustomers"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            Number of Servers
+                        </label>
+
+                        <input asp-for="Input.NumberOfServers"
+                               class="form-control" />
+
+                        <span asp-validation-for="Input.NumberOfServers"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            Random Seed
+                        </label>
+
+                        <input asp-for="Input.RandomSeed"
+                               class="form-control"
+                               placeholder="Optional" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Server Cost (EGP/hour)
+                        </label>
+
+                        <input asp-for="Input.ServerCost"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Customer Cost (EGP/hour)
+                        </label>
+
+                        <input asp-for="Input.CustomerCost"
+                               class="form-control" />
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <partial name="_ProbabilityDistributions"
+                 model="Model" />
+
+        <div class="d-flex gap-2 mb-4">
+
+            <button type="submit"
+                    class="btn btn-primary btn-lg">
+                Run Simulation
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary btn-lg">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+    @if (Model.Result != null)
+    {
+        <div class="mb-4">
+
+            <a asp-controller="Simulation"
+               asp-action="Visualization"
+               class="btn btn-primary btn-lg">
+
+                Open Live Visualization
+
+            </a>
+
+        </div>
+        <partial name="_PerformanceResults"
+                 model="Model.Result" />
+
+        <partial name="_ServerStatistics"
+                 model="Model.Result" />
+
+        <partial name="_SimulationTable"
+                 model="Model.Result" />
+    }
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,110 @@
+﻿@model BankQueueSimulation.ViewModels.SimulationResultViewModel
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Simulation Table</h5>
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-striped
+            table-hover text-center align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Customer</th>
+                    <th>Arrival RN</th>
+                    <th>Interarrival</th>
+                    <th>Arrival</th>
+                    <th>Service RN</th>
+                    <th>Service</th>
+                    <th>Server</th>
+                    <th>Begin</th>
+                    <th>End</th>
+                    <th>Waiting</th>
+                    <th>In System</th>
+                    <th>Idle Gap</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var customer in Model.Customers)
+                {
+                    <tr>
+
+                        <td>@customer.Id</td>
+
+                        <td>
+                            @(customer.InterarrivalRandomNumber.HasValue
+                                ? (customer.InterarrivalRandomNumber.Value
+                                    % 1000).ToString("D3")
+                                : "-")
+                        </td>
+
+                        <td>@customer.InterarrivalTime</td>
+
+                        <td>@customer.ArrivalTime</td>
+
+                        <td>
+                            @((customer.ServiceRandomNumber
+                                % 100).ToString("D2"))
+                        </td>
+
+                        <td>@customer.ServiceTime</td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                S@(customer.ServerId)
+                            </span>
+                        </td>
+
+                        <td>@customer.ServiceBeginTime</td>
+
+                        <td>@customer.ServiceEndTime</td>
+
+                        <td class="@(customer.WaitingTime > 0
+                                                        ? "table-warning fw-bold"
+                                                        : "")">
+
+                            @customer.WaitingTime
+
+                        </td>
+
+                        <td>@customer.TimeInSystem</td>
+
+                        <td>@customer.ServerIdleTime</td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+            <tfoot class="table-light fw-bold">
+
+                <tr>
+                    <td colspan="5">Total</td>
+                    <td>@Model.TotalServiceTime</td>
+                    <td colspan="3"></td>
+                    <td>@Model.TotalWaitingTime</td>
+                    <td>@Model.TotalTimeInSystem</td>
+                    <td>
+                        @Model.Customers.Sum(c => c.ServerIdleTime)
+                    </td>
+                </tr>
+
+            </tfoot>
+
+        </table>
+
+        <small class="text-muted">
+            Idle Gap represents idle time before serving a customer.
+            Final server idle time is included in Server Statistics.
+        </small>
+
+    </div>
+
+</div>

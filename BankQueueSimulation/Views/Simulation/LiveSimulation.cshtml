@@ -1,0 +1,344 @@
+﻿@model BankQueueSimulation.ViewModels.SimulationResultViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Live Visualization";
+
+    var simulationData = new
+    {
+        Customers = Model.Customers,
+        Servers = Model.Servers,
+        TotalRunTime = Model.TotalRunTime
+    };
+
+    var json = JsonSerializer.Serialize(
+        simulationData,
+        new JsonSerializerOptions
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        });
+}
+
+<link rel="stylesheet"
+      href="~/css/simulation.css"
+      asp-append-version="true" />
+
+<div class="container-fluid py-4 simulation-page">
+
+    <!-- Page Header -->
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h1 class="fw-bold">Live Visualization</h1>
+
+            <p class="text-muted mb-0">
+                Multi-Server Bank Queue Simulation
+            </p>
+        </div>
+
+        <a asp-controller="Simulation"
+           asp-action="Index"
+           class="btn btn-outline-dark">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+    <!-- Simulation Clock -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body simulation-clock
+                    bg-dark text-white text-center">
+
+            <small>SIMULATION CLOCK</small>
+
+            <h1 id="simulationClock"
+                class="display-4 fw-bold">
+                00:00
+            </h1>
+
+            <p id="simulationDuration"></p>
+
+            <div class="progress">
+
+                <div id="simulationProgress"
+                     class="progress-bar"
+                     style="width: 0%">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Simulation Controls -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header fw-bold">
+            Simulation Controls
+        </div>
+
+        <div class="card-body d-flex
+                    justify-content-center
+                    flex-wrap gap-3">
+
+            <button type="button"
+                    id="restartSimulation"
+                    class="btn btn-outline-danger">
+
+                Reset
+
+            </button>
+
+            <button type="button"
+                    id="previousMinute"
+                    class="btn btn-outline-primary">
+
+                ← Previous Minute
+
+            </button>
+
+            <button type="button"
+                    id="nextMinute"
+                    class="btn btn-primary">
+
+                Next Minute →
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Live Counters -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <small class="text-muted">
+                        Total Arrived
+                    </small>
+
+                    <h2 id="arrivedCount"
+                        class="text-primary fw-bold mt-2">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <small class="text-muted">
+                        Waiting
+                    </small>
+
+                    <h2 id="waitingCount"
+                        class="text-warning fw-bold mt-2">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <small class="text-muted">
+                        In Service
+                    </small>
+
+                    <h2 id="inServiceCount"
+                        class="text-info fw-bold mt-2">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-6 col-lg-3">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <small class="text-muted">
+                        Completed
+                    </small>
+
+                    <h2 id="completedCount"
+                        class="text-success fw-bold mt-2">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bank Entrance -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+            Bank Entrance
+        </div>
+
+        <div class="card-body text-center">
+
+            <div class="display-5 mb-2">🏦</div>
+
+            <h5 id="remainingCustomers"></h5>
+
+            <div id="newArrivals"
+                 class="d-flex flex-wrap
+                        justify-content-center gap-3
+                        customer-list">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Waiting Queue -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-warning text-dark
+                    d-flex justify-content-between">
+
+            <span>Waiting Queue - FCFS</span>
+
+            <span id="queueLength"
+                  class="badge bg-dark">
+                0
+            </span>
+
+        </div>
+
+        <div class="card-body">
+
+            <div id="waitingQueue"
+                 class="d-flex flex-wrap gap-3 customer-list">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bank Servers -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-dark text-white
+                    d-flex justify-content-between">
+
+            <span>Bank Servers</span>
+
+            <span id="busyServersCount"></span>
+
+        </div>
+
+        <div class="card-body">
+
+            <div id="serversContainer"
+                 class="row g-3">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Completed Customers -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-success text-white">
+            Completed Customers
+        </div>
+
+        <div class="card-body">
+
+            <div id="completedCustomers"
+                 class="d-flex flex-wrap gap-3 customer-list">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Current Minute Events -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-dark text-white">
+            Current Minute Events
+        </div>
+
+        <div class="card-body">
+
+            <div id="simulationEvents"
+                 class="d-flex flex-column gap-2">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Simulation Status -->
+
+    <div id="simulationStatus"
+         class="alert alert-info text-center">
+
+        Ready to start simulation.
+
+    </div>
+
+</div>
+
+<script id="simulationData" type="application/json">
+    @Html.Raw(json)
+</script>
+
+@section Scripts {
+
+    <script src="~/js/simulation.js"
+            asp-append-version="true"></script>
+
+}
